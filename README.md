@@ -1,8 +1,5 @@
 # PhishLens: Intelligent Phishing and Social Engineering Detection Using Explainable Machine Learning
 
-Machine Learning Lab (AIL-301) project, BS (CS)-6A, Fall 2026
-Bahria University, Karachi Campus
-
 PhishLens classifies an email as **safe** or **phishing** from its text, gives a **risk score**, and explains the decision by highlighting the words and phrases that drove it (Logistic Regression weights, SHAP and LIME).
 
 ## Team
