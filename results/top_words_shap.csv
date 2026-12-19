@@ -1,0 +1,11 @@
+word_or_phrase,mean_abs_SHAP,deceptive_cue
+enron,0.4741,
+urltoken,0.4198,link/format
+exclaimtoken,0.3869,link/format
+click,0.2425,link/format
+http,0.2313,
+thanks,0.2286,
+language,0.1903,
+university,0.1475,
+date,0.1445,
+wrote,0.1428,

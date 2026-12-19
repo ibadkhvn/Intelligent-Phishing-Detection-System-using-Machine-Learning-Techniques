@@ -1,0 +1,8 @@
+{
+  "selected_model": "Linear SVM",
+  "test_weighted_f1": 0.986545773618017,
+  "n_train": 13672,
+  "n_test": 3419,
+  "cv_folds": 5,
+  "note": "Input to the model is text cleaned with text_utils.clean_text()"
+}

@@ -1,8 +1,4 @@
-
-app_backup.py
-app.py (Streamlit interface).txt
-logistic.py.txt
-train model.py
-train_model.py
+venv/
 __pycache__/
-*.pyc
+results/cache/
+results/cleaned_emails.csv

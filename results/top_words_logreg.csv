@@ -1,0 +1,21 @@
+class,word_or_phrase,LR_coefficient,deceptive_cue
+Phishing,click,13.765,link/format
+Phishing,exclaimtoken,12.274,link/format
+Phishing,http,11.687,
+Phishing,remove,9.729,
+Phishing,money,9.455,
+Phishing,site,8.838,
+Phishing,offer,8.412,reward
+Phishing,viagra,8.048,
+Phishing,low,7.997,
+Phishing,med,7.953,
+Safe,enron,-24.508,
+Safe,wrote,-16.536,
+Safe,urltoken,-15.078,link/format
+Safe,thanks,-14.522,
+Safe,language,-12.823,
+Safe,vince,-11.936,
+Safe,attached,-10.748,
+Safe,enron com,-10.233,
+Safe,linguistics,-10.06,
+Safe,university,-9.85,

@@ -1,169 +1,100 @@
-# 🛡️ Intelligent Phishing Detection System Using Machine Learning
+# PhishLens: Intelligent Phishing and Social Engineering Detection Using Explainable Machine Learning
 
-A machine learning-based web application that analyzes email text and classifies it as **Safe** or **Phishing** using TF-IDF feature extraction and Logistic Regression.
+Machine Learning Lab (AIL-301) project, BS (CS)-6A, Fall 2026
+Bahria University, Karachi Campus
 
-<p align="center">
-  <a href="https://satyam-phishing-detector.streamlit.app/">
-    <img src="https://img.shields.io/badge/Live_Demo-Launch_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live Demo">
-  </a>
-  <a href="https://github.com/Satyam62karn/Intelligent-Phishing-Detection-System-using-Machine-Learning-Techniques">
-    <img src="https://img.shields.io/badge/GitHub-View_Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repository">
-  </a>
-</p>
+PhishLens classifies an email as **safe** or **phishing** from its text, gives a **risk score**, and explains the decision by highlighting the words and phrases that drove it (Logistic Regression weights, SHAP and LIME).
 
----
+## Team
 
-## 📌 Project Overview
-
-Phishing emails are a common cybersecurity threat used to deceive users into revealing sensitive information, clicking suspicious links, or interacting with fraudulent messages.
-
-The **Intelligent Phishing Detection System** applies Natural Language Processing (NLP) and machine learning techniques to classify email content into Safe Email or Phishing Email categories.
-
-The application provides a simple, interactive interface where users can paste email text and receive a prediction from a trained Logistic Regression model.
-
-## ✨ Key Features
-
-- **Email Classification:** Predicts whether an email is likely to be safe or phishing.
-- **TF-IDF Feature Extraction:** Converts text into numerical features for machine learning.
-- **Logistic Regression:** Uses a supervised learning algorithm for classification.
-- **Data Preprocessing:** Handles missing text and label values in the dataset.
-- **Interactive Web Interface:** Built using Streamlit for easy access and testing.
-- **Live Deployment:** Available online through Streamlit Community Cloud.
-
-## 🧰 Technology Stack
-
-| Technology | Purpose |
+| Name | Role |
 |---|---|
-| Python | Core programming language |
-| Pandas | Dataset loading and preprocessing |
-| Scikit-learn | Machine learning and feature extraction |
-| TF-IDF Vectorizer | Text feature representation |
-| Logistic Regression | Email classification |
-| Streamlit | Interactive web application |
-| CSV | Dataset format |
-| Git & GitHub | Version control and source code hosting |
-| Streamlit Community Cloud | Application deployment |
+| Sakina Aftab (Group Leader) | Data cleaning, EDA, TF-IDF features |
+| Rameen Zahid | Model training, tuning and evaluation |
+| M Ibad Ur Rehman Khan | SHAP/LIME explainability and Streamlit dashboard |
 
-## ⚙️ Project Workflow
 
-1. **Dataset Loading:** Load labeled email data from the CSV file.
-2. **Data Preprocessing:** Select relevant columns and remove records with missing text or labels.
-3. **Text Vectorization:** Transform email text into numerical features using TF-IDF.
-4. **Model Training:** Train the Logistic Regression classifier using labeled examples.
-5. **User Input:** Accept email content through the Streamlit interface.
-6. **Prediction:** Transform the input using the fitted vectorizer and classify it.
-7. **Result Display:** Show the predicted category in the application.
+## Acknowledgement
 
-## 📂 Project Structure
+This project builds on the open-source repository
+[Intelligent-Phishing-Detection-System-using-Machine-Learning-Techniques](https://github.com/Satyam62karn/Intelligent-Phishing-Detection-System-using-Machine-Learning-Techniques)
+by Satyam62karn. We rewrote the training pipeline and dashboard to add duplicate removal, cross-validation, Naive Bayes, SHAP, LIME and a multi-page Streamlit app.
 
-```text
-Intelligent-Phishing-Detection-System/
-├── app.py
-├── train_model_github.py
-├── Phishing_Email.csv
-├── requirements.txt
-├── README.md
-└── .gitignore
+## What we improved
+
+- Removed empty, conflicting and duplicate emails **before** splitting, so scores are not inflated by leakage.
+- Used all the data with class weights instead of undersampling.
+- Stratified 80/20 split with 5-fold stratified cross-validation and GridSearchCV (weighted F1).
+- Compared four models: Naive Bayes, Logistic Regression, Linear SVM and Random Forest, plus a majority-class baseline.
+- Chose the final model by cross-validation score, not by test score.
+- Added SHAP, LIME, top words per class and a multi-page Streamlit dashboard.
+
+## Results (held-out test set, 3,419 emails)
+
+| Model | Weighted F1 | Phishing precision | Phishing recall | ROC-AUC |
+|---|---|---|---|---|
+| Majority baseline | 0.4794 | 0.0000 | 0.0000 | 0.5000 |
+| Naive Bayes | 0.9774 | 0.9863 | 0.9533 | 0.9984 |
+| Logistic Regression | 0.9865 | 0.9814 | 0.9829 | 0.9984 |
+| **Linear SVM (selected)** | 0.9868 | 0.9814 | 0.9837 | 0.9983 |
+| Random Forest | 0.9813 | 0.9729 | 0.9774 | 0.9967 |
+
+The saved final model (Linear SVM with probability calibration) scores a weighted F1 of **0.9865**, which meets the project target of at least 0.95.
+Dataset after cleaning: 17,091 unique emails (10,663 safe, 6,428 phishing).
+
+## Project structure
+
+```
+app.py                  Streamlit dashboard (5 pages)
+train_pipeline.py       Cleaning, training, evaluation, SHAP, LIME
+text_utils.py           Shared text cleaning and cue-word lists
+Phishing_Email.csv      Dataset (Kaggle)
+.streamlit/config.toml  Theme and server settings
+results/                Created by train_pipeline.py
+  models/               phishing_model.joblib, model_info.json
+  figures/              Confusion matrices, ROC curves, SHAP, EDA
+  metrics_table.csv     Model comparison
+  lime_*.html           LIME explanations
 ```
 
-## 📊 Dataset
+## Setup
 
-The project uses `Phishing_Email.csv`, a dataset containing email text and associated classification labels.
-
-| Column | Description |
-|---|---|
-| `Email Text` | Email content used for classification |
-| `Email Type` | Target label: Safe Email or Phishing Email |
-| `Unnamed: 0` | Additional index column in the original dataset |
-
-During preprocessing, the application selects the required text and label columns and removes rows with missing values.
-
-## 🚀 Getting Started
-
-Follow the instructions below to run the project locally.
-
-### Prerequisites
-
-- Python 3.12 or another compatible Python version
-- Git
-- Visual Studio Code or another Python editor
-
-### 1. Clone the Repository
+Requires Python 3.12 (recommended) or newer.
 
 ```bash
-git clone https://github.com/Satyam62karn/Intelligent-Phishing-Detection-System-using-Machine-Learning-Techniques.git
+python -m pip install -r requirements.txt
+python -m pip install plotly lime nltk joblib
 ```
 
-### 2. Navigate to the Project Directory
+## Usage
+
+Train and evaluate (about 10-30 minutes on a laptop CPU):
 
 ```bash
-cd Intelligent-Phishing-Detection-System-using-Machine-Learning-Techniques
+python train_pipeline.py --data Phishing_Email.csv
 ```
 
-### 3. Create a Virtual Environment
+Use `--quick` for a fast test run (3-fold CV, fewer trees).
+
+Run the dashboard:
 
 ```bash
-python -m venv .venv
+python -m streamlit run app.py
 ```
 
-To activate it in Windows PowerShell:
+Pages: Home, Analyze email, Model performance, Explainability, Data and method.
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+## Dataset
 
-### 4. Install Dependencies
+[Phishing Emails dataset on Kaggle](https://www.kaggle.com/datasets/subhajournal/phishingemails) (about 18,650 labelled emails, columns `Email Text` and `Email Type`). Used for academic purposes under Kaggle's terms.
 
-```bash
-pip install -r requirements.txt
-```
+## Limitations
 
-### 5. Run the Application
+- **Dataset style:** many strong "safe" words come from the dataset's sources (for example company and academic terms), so the model partly learns where an email came from. Modern phishing may score lower than it deserves.
+- Text only: links, attachments, headers and sender reputation are not analysed.
+- English only, one dataset, and tested on held-out data from the same dataset.
+- Legitimate emails written in an unusual style may be flagged more often.
 
-```bash
-streamlit run app.py
-```
+## Ethics and responsible use
 
-The application will open in your browser. Paste an email into the text area and click **Check Email** to receive a prediction.
-
-## 🧪 Example
-
-**Sample email input:**
-
-```text
-Your account has been suspended.
-Click here immediately to verify your password.
-```
-
-The model analyzes the email text and returns a predicted category.
-
-*Note: The actual prediction depends on the trained model and may not always be correct.*
-
-## 🔮 Future Improvements
-
-- Evaluate model performance using accuracy, precision, recall, F1-score, and a confusion matrix.
-- Introduce a separate test dataset for more reliable evaluation.
-- Compare Logistic Regression with other classification algorithms.
-- Explore additional text preprocessing and feature engineering techniques.
-- Investigate suspicious URL and sender-related features.
-- Improve model efficiency and deployment performance.
-
-## ⚠️ Disclaimer
-
-This project is developed for educational and demonstration purposes. Machine learning predictions are not guaranteed to be accurate. Do not rely solely on this application to determine whether an email is safe or malicious.
-
-## 👨‍💻 Author
-
-**Satyam Kumar Karn**
-
-Aspiring Data Analyst | Machine Learning & Data Analytics
-
-- **GitHub:** [Satyam62karn](https://github.com/Satyam62karn)
-- **Project Repository:** [Intelligent Phishing Detection System](https://github.com/Satyam62karn/Intelligent-Phishing-Detection-System-using-Machine-Learning-Techniques)
-- **Live Demo:** [Email Phishing Detector](https://satyam-phishing-detector.streamlit.app/)
-
----
-
-<p align="center">
-  <i>Built with Python, NLP, Machine Learning, and Streamlit.</i>
-</p>
+Pasted emails are processed for the current prediction only and are not stored. The output is decision support (a risk indicator with an explanation), not a final verdict. The system is meant for education and defence and is not a complete security solution.
